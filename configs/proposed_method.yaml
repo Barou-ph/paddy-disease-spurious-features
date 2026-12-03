@@ -1,6 +1,8 @@
-﻿# Research-specific configuration template.
-# Keep baseline data/model/evaluation settings comparable unless the
-# research question explicitly requires a change.
+﻿# Proposed method: Grad-CAM-guided evidence erasing (image + label only).
+# Everything equals configs/baseline.yaml except `augmentation` below, so any
+# difference in results is attributable to the method. Ablation control:
+# `--erase-mode random` erases a random square of the same area instead.
+experiment: proposed_cam_erase
 
 seed: 42
 deterministic: true
@@ -15,6 +17,12 @@ data:
   split: random
   horizontal_flip: true
   rotation_degrees: 10
+
+augmentation:
+  method: cam        # cam | random | none
+  p: 0.5             # share of training images erased in each batch
+  area_min: 0.03     # erased area, fraction of the image (drawn uniformly)
+  area_max: 0.12
 
 model:
   name: efficientnet_b0

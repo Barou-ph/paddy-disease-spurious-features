@@ -19,10 +19,12 @@ from src.core.seed import set_seed
 from src.core.device import get_device
 from src.data.dataloader import build_dataloader
 from src.data.paddy import build_split_datasets, LABEL_TO_INDEX
-from src.data.transforms import build_transforms
+from src.data.transforms import build_transforms, resolve_image_size
 from src.evaluation.evaluator import evaluate, predict
 from src.evaluation.metrics import compute_confusion_matrix
 from src.models.factory import build_model
+from src.training.adversary import build_adversary
+from src.training.erasing import build_batch_eraser
 from src.training.losses import build_loss
 from src.training.optimizer import build_optimizer
 from src.training.scheduler import build_scheduler
@@ -39,7 +41,48 @@ def parse_args():
         choices=["random", "variety", "age_old", "age_young"],
         help="Override data.split in the config.",
     )
+    parser.add_argument(
+        "--erase-mode",
+        choices=["none", "cam", "random"],
+        help="Override augmentation.method (evidence erasing on training batches).",
+    )
+    parser.add_argument(
+        "--adversarial",
+        action="store_true",
+        help="Enable domain-adversarial training against variety/age (config 'adversarial').",
+    )
+    parser.add_argument(
+        "--adv-targets",
+        nargs="+",
+        choices=["variety", "age_bin"],
+        help="Override adversarial.targets.",
+    )
+    parser.add_argument(
+        "--adv-weight",
+        type=float,
+        help="Override adversarial.weight (max gradient-reversal strength).",
+    )
+    parser.add_argument(
+        "--image-root",
+        help="Override data.image_root (folder that contains <label>/<image_id>).",
+    )
     return parser.parse_args()
+
+
+def check_images_exist(datasets, logger):
+    """Fail fast, before training, if images are missing under image_root."""
+    for name, ds in datasets.items():
+        missing = [
+            p for p in ds.df["image_path"]
+            if not ds._image_path(str(p)).is_file()
+        ]
+        if missing:
+            example = ds._image_path(str(missing[0]))
+            raise FileNotFoundError(
+                f"{len(missing)}/{len(ds)} images of subset '{name}' not found. "
+                f"First missing: {example}. Check data.image_root / --image-root."
+            )
+        logger.info("Image check OK: %s (%d images)", name, len(ds))
 
 
 def main():
@@ -52,6 +95,16 @@ def main():
         cfg["device"] = args.device
     if args.split:
         cfg.setdefault("data", {})["split"] = args.split
+    if args.image_root:
+        cfg.setdefault("data", {})["image_root"] = args.image_root
+    if args.adversarial:
+        cfg.setdefault("adversarial", {})["enabled"] = True
+    if args.adv_targets:
+        cfg.setdefault("adversarial", {})["targets"] = args.adv_targets
+    if args.adv_weight is not None:
+        cfg.setdefault("adversarial", {})["weight"] = args.adv_weight
+    if args.erase_mode:
+        cfg.setdefault("augmentation", {})["method"] = args.erase_mode
 
     set_seed(
         int(cfg["seed"]),
@@ -69,7 +122,7 @@ def main():
     logger.info("Device: %s", device)
 
     data_cfg = cfg["data"]
-    image_size = int(data_cfg.get("image_size", 224))
+    image_size = resolve_image_size(data_cfg)
 
     train_transform = build_transforms(
         image_size,
@@ -89,6 +142,8 @@ def main():
     missing = required - set(datasets)
     if missing:
         raise ValueError(f"Split is missing required subsets: {sorted(missing)}")
+
+    check_images_exist(datasets, logger)
 
     train_ds = datasets["train"]
     val_ds = datasets["val"]
@@ -121,6 +176,10 @@ def main():
     optimizer = build_optimizer(model, cfg)
     scheduler = build_scheduler(optimizer, cfg)
 
+    adversary = build_adversary(model, train_ds.df, cfg, logger)
+    adv_optimizer = build_optimizer(adversary, cfg) if adversary is not None else None
+    adv_scheduler = build_scheduler(adv_optimizer, cfg) if adversary is not None else None
+
     trainer = Trainer(
         model=model,
         optimizer=optimizer,
@@ -129,6 +188,10 @@ def main():
         config=cfg,
         scheduler=scheduler,
         logger=logger,
+        batch_transform=build_batch_eraser(model, cfg),
+        adversary=adversary,
+        adv_optimizer=adv_optimizer,
+        adv_scheduler=adv_scheduler,
     )
 
     history, best_epoch, best_metric = trainer.fit(
@@ -173,12 +236,26 @@ def main():
 
     save_json(output_dir / "test_metrics.json", test_metrics)
 
+    # Held-out domain (variety / age splits): macro-F1 over the classes present.
+    ood_metrics = None
+    if "test_ood" in datasets:
+        ood_loader = build_dataloader(
+            datasets["test_ood"], batch_size=batch_size, shuffle=False,
+            num_workers=num_workers,
+        )
+        ood_metrics = evaluate(model, ood_loader, device)
+        save_json(output_dir / "test_ood_metrics.json", ood_metrics)
+        logger.info("Test OOD metrics: %s", ood_metrics)
+
     summary = {
-        "experiment": "baseline",
+        "experiment": cfg.get("experiment", "baseline"),
+        "augmentation": cfg.get("augmentation", {}),
+        "adversarial": cfg.get("adversarial", {}),
         "split": data_cfg.get("split", "random"),
         "best_epoch": int(best_epoch),
         "best_val_f1_macro": float(best_metric),
         "test_metrics": test_metrics,
+        "test_ood_metrics": ood_metrics,
         "device": str(device),
         "num_classes": len(LABEL_TO_INDEX),
         "num_train": len(train_ds),

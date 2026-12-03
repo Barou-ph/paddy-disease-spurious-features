@@ -1,0 +1,48 @@
+# Method 2: domain-adversarial training against variety / crop age.
+# Everything equals configs/baseline.yaml except `adversarial` below, so any
+# difference in results is attributable to the method. Variety and age are used
+# ONLY as training targets of the adversary; inference needs just the image.
+experiment: proposed_adversarial
+
+seed: 42
+deterministic: true
+device: auto
+
+data:
+  image_root: data/raw/paddy-disease-classification/train_images
+  image_size: 224
+  batch_size: 16
+  num_workers: 0
+  split_dir: data/splits
+  split: random
+  horizontal_flip: true
+  rotation_degrees: 10
+
+augmentation:
+  method: none
+
+adversarial:
+  enabled: true
+  targets: [variety, age_bin]   # targets with <2 values in train are skipped
+  weight: 0.3                   # max gradient-reversal strength (ramped 0 -> weight)
+  hidden: 256
+
+model:
+  name: efficientnet_b0
+  pretrained: true
+  num_classes: 10
+
+training:
+  epochs: 30
+  optimizer: adamw
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  loss: cross_entropy
+  scheduler: cosine
+  early_stopping_patience: 7
+
+evaluation:
+  primary_metric: f1_macro
+
+output:
+  checkpoint_dir: experiments/runs/adversarial
