@@ -10,7 +10,7 @@ python scripts/make_annotation_set.py --split variety --checkpoint <best.pt> \
     --image-root <train_images> --device cpu --per-class 12 --output-dir annotation_set
 ```
 60 images: blast, brown_spot, bacterial_leaf_blight, bacterial_leaf_streak, hispa;
-about half predicted right, half wrong, shuffled as a001.jpg ... Classes with
+about half predicted right, half wrong, shuffled and named <disease>_a001.jpg ... Classes with
 diffuse symptoms (normal, dead_heart, tungro, panicle blight) are left out.
 
 Give the annotators `images/` and `annotator_sheet.csv` only. `key.csv` holds
@@ -18,11 +18,12 @@ the model's predictions: keep it away from them until they are done (blind).
 
 ## 2. Annotate (LabelMe)
 ```
-pip install labelme
-labelme annotation_set/images --nodata --autosave --labels lesion
+pip install labelme   # tested with labelme 7.11 (autosave is on by default)
+python -m labelme annotation_set/images --labels blast,brown_spot,bacterial_leaf_blight,bacterial_leaf_streak,hispa
 ```
 - Draw a polygon (or rectangle) around every visible lesion area of the disease
-  named in `annotator_sheet.csv` for that image. Label: `lesion`.
+  named in the file name (e.g. `blast_a003.jpg`). Label: that disease name
+  (`blast`). Every shape drawn counts as lesion, so do not use other labels.
 - Cover the diseased tissue, not the whole leaf. If the lesion is a large area
   (blast streaks, leaf blight) outline the affected part, not each spot.
 - If no lesion can be seen, save nothing for that image (the image is then

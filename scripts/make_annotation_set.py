@@ -11,9 +11,9 @@ predictions on the unseen domain):
     has no lesion and dead_heart / tungro / panicle blight are not localised;
   * per class, half the images are predicted correctly and half wrongly by the
     checkpoint, drawn at random;
-  * images are shuffled and renamed a001.jpg, a002.jpg, ...
+  * images are shuffled and named <disease>_a001.jpg, <disease>_a002.jpg, ...
 
-Blind annotation: the annotators get `annotator_sheet.csv` (id, true disease)
+Blind annotation: the annotators get `annotator_sheet.csv` (file, true disease)
 and the images only. The model's prediction and correctness are written to
 `key.csv`, which must NOT be shared with them before they finish.
 
@@ -135,15 +135,17 @@ def main():
     sel = pd.concat(chosen).reset_index(drop=True)
     sel = sel.iloc[rng.permutation(len(sel))].reset_index(drop=True)
     sel.insert(0, "id", [f"a{i + 1:03d}" for i in range(len(sel))])
+    # file name carries the true disease so annotators can look up its symptoms
+    sel.insert(1, "file", [f"{lab}_{i}" for lab, i in zip(sel["label"], sel["id"])])
 
     out = ROOT / args.output_dir if not Path(args.output_dir).is_absolute() else Path(args.output_dir)
     (out / "images").mkdir(parents=True, exist_ok=True)
     for _, r in sel.iterrows():
-        shutil.copyfile(ds._image_path(str(r["image_path"])), out / "images" / f"{r['id']}.jpg")
+        shutil.copyfile(ds._image_path(str(r["image_path"])), out / "images" / f"{r['file']}.jpg")
 
-    sel[["id", "label"]].rename(columns={"label": "disease"}).to_csv(
+    sel[["file", "label"]].rename(columns={"label": "disease"}).to_csv(
         out / "annotator_sheet.csv", index=False)
-    keep = [c for c in ["id", "image_path", "label", "variety", "age", "pred", "conf", "correct"]
+    keep = [c for c in ["id", "file", "image_path", "label", "variety", "age", "pred", "conf", "correct"]
             if c in sel.columns]
     sel[keep].to_csv(out / "key.csv", index=False)
 

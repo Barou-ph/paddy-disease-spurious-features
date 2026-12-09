@@ -146,7 +146,8 @@ def main():
     (out_dir / "overlays").mkdir(parents=True, exist_ok=True)
     rows, skipped = [], []
     for _, r in key.iterrows():
-        jpath = ann / "images" / f"{r['id']}.json"
+        stem = r["file"] if "file" in key.columns else r["id"]
+        jpath = ann / "images" / f"{stem}.json"
         if not jpath.is_file():
             skipped.append((r["id"], "no json (not annotated)"))
             continue
@@ -155,7 +156,7 @@ def main():
         if not mask.any():
             skipped.append((r["id"], "no lesion drawn"))
             continue
-        image = Image.open(ann / "images" / f"{r['id']}.jpg").convert("RGB")
+        image = Image.open(ann / "images" / f"{stem}.jpg").convert("RGB")
         if image.size != (mask.shape[1], mask.shape[0]):
             raise SystemExit(f"{r['id']}: mask {mask.shape} does not match image {image.size}")
         heat, _, _ = cam(tf(image).to(device))
