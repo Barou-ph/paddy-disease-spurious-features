@@ -1,0 +1,46 @@
+{
+  "split": "age_young",
+  "checkpoint": "experiments/runs/baseline_age_young/best.pt",
+  "seed": 42,
+  "max_samples": 0,
+  "results": {
+    "original": {
+      "test": {
+        "n": 1297,
+        "f1_macro": 0.9618,
+        "accuracy": 0.9668
+      },
+      "test_ood": {
+        "n": 1660,
+        "f1_macro": 0.3929,
+        "accuracy": 0.4205
+      },
+      "test_ood_half_B": {
+        "n": 830,
+        "f1_macro": 0.4088,
+        "accuracy": 0.4349
+      }
+    },
+    "adabn_heldout": {
+      "test_ood_half_B": {
+        "n": 830,
+        "f1_macro": 0.3733,
+        "accuracy": 0.4133
+      }
+    },
+    "adabn_transductive": {
+      "test_ood": {
+        "n": 1660,
+        "f1_macro": 0.359,
+        "accuracy": 0.4036
+      }
+    },
+    "adabn_control_seen_domain": {
+      "test": {
+        "n": 1297,
+        "f1_macro": 0.9618,
+        "accuracy": 0.9653
+      }
+    }
+  }
+}

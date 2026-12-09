@@ -1,0 +1,574 @@
+{
+  "random/test": {
+    "meta": {
+      "n": 1545,
+      "lookup_distinct_classes": 10,
+      "n_aligned": 666,
+      "n_conflict": 879,
+      "acc_aligned": 0.967,
+      "acc_conflict": 0.8999,
+      "f1_aligned": 0.9438,
+      "f1_conflict": 0.8659,
+      "acc_diff_ci95": [
+        0.0425,
+        0.0902
+      ],
+      "f1_diff_ci95": [
+        0.0375,
+        0.1139
+      ],
+      "follow_rate": 0.3523,
+      "follow_rate_permutation_mean": 0.1574,
+      "follow_rate_permutation_p95": 0.2159,
+      "n_conflict_errors": 88
+    },
+    "groups": {
+      "variety": {
+        "per_group": {
+          "ADT45": {
+            "n": 1004,
+            "acc": 0.9273
+          },
+          "AndraPonni": {
+            "n": 64,
+            "acc": 0.9531
+          },
+          "AtchayaPonni": {
+            "n": 50,
+            "acc": 1.0
+          },
+          "IR20": {
+            "n": 24,
+            "acc": 1.0
+          },
+          "KarnatakaPonni": {
+            "n": 176,
+            "acc": 0.9205
+          },
+          "Onthanel": {
+            "n": 48,
+            "acc": 1.0
+          },
+          "Ponni": {
+            "n": 89,
+            "acc": 0.8876
+          },
+          "RR": {
+            "n": 9,
+            "acc": 1.0
+          },
+          "Surya": {
+            "n": 9,
+            "acc": 0.6667
+          },
+          "Zonal": {
+            "n": 72,
+            "acc": 0.9028
+          }
+        },
+        "nmi_label_group": 0.2097,
+        "nmi_pred_group": 0.2028,
+        "mi_label_group": 0.3643,
+        "mi_pred_group": 0.3519
+      },
+      "age_bin": {
+        "per_group": {
+          "51-60": {
+            "n": 347,
+            "acc": 0.8963
+          },
+          "61-70": {
+            "n": 685,
+            "acc": 0.927
+          },
+          "<=50": {
+            "n": 255,
+            "acc": 0.9333
+          },
+          ">=71": {
+            "n": 258,
+            "acc": 0.9729
+          }
+        },
+        "nmi_label_group": 0.1376,
+        "nmi_pred_group": 0.1378,
+        "mi_label_group": 0.2378,
+        "mi_pred_group": 0.2378
+      }
+    }
+  },
+  "variety/test": {
+    "meta": {
+      "n": 1035,
+      "lookup_distinct_classes": 7,
+      "n_aligned": 319,
+      "n_conflict": 716,
+      "acc_aligned": 0.9812,
+      "acc_conflict": 0.9553,
+      "f1_aligned": 0.9738,
+      "f1_conflict": 0.9498,
+      "acc_diff_ci95": [
+        0.005,
+        0.0475
+      ],
+      "f1_diff_ci95": [
+        -0.0097,
+        0.0531
+      ],
+      "follow_rate": 0.1875,
+      "follow_rate_permutation_mean": 0.1928,
+      "follow_rate_permutation_p95": 0.2812,
+      "n_conflict_errors": 32
+    },
+    "groups": {
+      "variety": {
+        "per_group": {
+          "ADT45": {
+            "n": 1035,
+            "acc": 0.9633
+          }
+        },
+        "nmi_label_group": 0.0,
+        "nmi_pred_group": 0.0,
+        "mi_label_group": 0.0,
+        "mi_pred_group": 0.0
+      },
+      "age_bin": {
+        "per_group": {
+          "51-60": {
+            "n": 295,
+            "acc": 0.9186
+          },
+          "61-70": {
+            "n": 453,
+            "acc": 0.9801
+          },
+          "<=50": {
+            "n": 138,
+            "acc": 0.971
+          },
+          ">=71": {
+            "n": 149,
+            "acc": 0.9933
+          }
+        },
+        "nmi_label_group": 0.1548,
+        "nmi_pred_group": 0.1461,
+        "mi_label_group": 0.2629,
+        "mi_pred_group": 0.2473
+      }
+    }
+  },
+  "variety/test_ood": {
+    "meta": {
+      "n": 3347,
+      "lookup_distinct_classes": 5,
+      "n_aligned": 691,
+      "n_conflict": 2656,
+      "acc_aligned": 0.6382,
+      "acc_conflict": 0.352,
+      "f1_aligned": 0.5728,
+      "f1_conflict": 0.3232,
+      "acc_diff_ci95": [
+        0.2457,
+        0.3268
+      ],
+      "f1_diff_ci95": [
+        0.169,
+        0.3244
+      ],
+      "follow_rate": 0.0767,
+      "follow_rate_permutation_mean": 0.0782,
+      "follow_rate_permutation_p95": 0.0878,
+      "n_conflict_errors": 1721
+    },
+    "groups": {
+      "variety": {
+        "per_group": {
+          "AndraPonni": {
+            "n": 376,
+            "acc": 0.6862
+          },
+          "AtchayaPonni": {
+            "n": 457,
+            "acc": 0.4289
+          },
+          "IR20": {
+            "n": 113,
+            "acc": 0.0177
+          },
+          "KarnatakaPonni": {
+            "n": 976,
+            "acc": 0.2746
+          },
+          "Onthanel": {
+            "n": 314,
+            "acc": 0.5032
+          },
+          "Ponni": {
+            "n": 656,
+            "acc": 0.5777
+          },
+          "RR": {
+            "n": 36,
+            "acc": 1.0
+          },
+          "Surya": {
+            "n": 32,
+            "acc": 0.1562
+          },
+          "Zonal": {
+            "n": 387,
+            "acc": 0.1912
+          }
+        },
+        "nmi_label_group": 0.3155,
+        "nmi_pred_group": 0.1973,
+        "mi_label_group": 0.6059,
+        "mi_pred_group": 0.3935
+      },
+      "age_bin": {
+        "per_group": {
+          "51-60": {
+            "n": 534,
+            "acc": 0.6142
+          },
+          "61-70": {
+            "n": 1198,
+            "acc": 0.4132
+          },
+          "<=50": {
+            "n": 804,
+            "acc": 0.2998
+          },
+          ">=71": {
+            "n": 811,
+            "acc": 0.3847
+          }
+        },
+        "nmi_label_group": 0.3137,
+        "nmi_pred_group": 0.1468,
+        "mi_label_group": 0.5196,
+        "mi_pred_group": 0.2538
+      }
+    }
+  },
+  "age_old/test": {
+    "meta": {
+      "n": 1281,
+      "lookup_distinct_classes": 8,
+      "n_aligned": 543,
+      "n_conflict": 738,
+      "acc_aligned": 0.9779,
+      "acc_conflict": 0.9675,
+      "f1_aligned": 0.9379,
+      "f1_conflict": 0.9648,
+      "acc_diff_ci95": [
+        -0.0082,
+        0.0272
+      ],
+      "f1_diff_ci95": [
+        -0.0731,
+        0.009
+      ]
+    },
+    "groups": {
+      "variety": {
+        "per_group": {
+          "ADT45": {
+            "n": 891,
+            "acc": 0.9787
+          },
+          "AndraPonni": {
+            "n": 78,
+            "acc": 0.9872
+          },
+          "AtchayaPonni": {
+            "n": 52,
+            "acc": 1.0
+          },
+          "IR20": {
+            "n": 9,
+            "acc": 1.0
+          },
+          "KarnatakaPonni": {
+            "n": 48,
+            "acc": 0.8333
+          },
+          "Onthanel": {
+            "n": 80,
+            "acc": 1.0
+          },
+          "Ponni": {
+            "n": 67,
+            "acc": 0.9104
+          },
+          "RR": {
+            "n": 9,
+            "acc": 1.0
+          },
+          "Surya": {
+            "n": 5,
+            "acc": 1.0
+          },
+          "Zonal": {
+            "n": 42,
+            "acc": 0.9524
+          }
+        },
+        "nmi_label_group": 0.1848,
+        "nmi_pred_group": 0.182,
+        "mi_label_group": 0.309,
+        "mi_pred_group": 0.3041
+      },
+      "age_bin": {
+        "per_group": {
+          "51-60": {
+            "n": 375,
+            "acc": 0.96
+          },
+          "61-70": {
+            "n": 605,
+            "acc": 0.9818
+          },
+          "<=50": {
+            "n": 301,
+            "acc": 0.9668
+          }
+        },
+        "nmi_label_group": 0.1088,
+        "nmi_pred_group": 0.1072,
+        "mi_label_group": 0.1736,
+        "mi_pred_group": 0.1709
+      }
+    }
+  },
+  "age_old/test_ood": {
+    "meta": {
+      "n": 1708,
+      "lookup_distinct_classes": 1,
+      "n_aligned": 80,
+      "n_conflict": 1628,
+      "acc_aligned": 0.5375,
+      "acc_conflict": 0.4625,
+      "f1_aligned": 0.6992,
+      "f1_conflict": 0.3194,
+      "acc_diff_ci95": [
+        -0.0283,
+        0.1949
+      ],
+      "f1_diff_ci95": [
+        0.2883,
+        0.4741
+      ],
+      "warning": "lookup is a constant class here: meta_aligned is not a real shortcut test",
+      "follow_rate": 0.1154,
+      "follow_rate_permutation_mean": 0.1154,
+      "follow_rate_permutation_p95": 0.1154,
+      "n_conflict_errors": 875
+    },
+    "groups": {
+      "variety": {
+        "per_group": {
+          "ADT45": {
+            "n": 897,
+            "acc": 0.5251
+          },
+          "KarnatakaPonni": {
+            "n": 682,
+            "acc": 0.3871
+          },
+          "Ponni": {
+            "n": 129,
+            "acc": 0.4729
+          }
+        },
+        "nmi_label_group": 0.3569,
+        "nmi_pred_group": 0.1423,
+        "mi_label_group": 0.4793,
+        "mi_pred_group": 0.2028
+      },
+      "age_bin": {
+        "per_group": {
+          ">=71": {
+            "n": 1708,
+            "acc": 0.466
+          }
+        },
+        "nmi_label_group": 0.0,
+        "nmi_pred_group": 0.0,
+        "mi_label_group": 0.0,
+        "mi_pred_group": 0.0
+      }
+    }
+  },
+  "age_young/test": {
+    "meta": {
+      "n": 1297,
+      "lookup_distinct_classes": 9,
+      "n_aligned": 577,
+      "n_conflict": 720,
+      "acc_aligned": 0.9879,
+      "acc_conflict": 0.95,
+      "f1_aligned": 0.9911,
+      "f1_conflict": 0.9391,
+      "acc_diff_ci95": [
+        0.0191,
+        0.0549
+      ],
+      "f1_diff_ci95": [
+        0.0299,
+        0.075
+      ],
+      "follow_rate": 0.1389,
+      "follow_rate_permutation_mean": 0.0609,
+      "follow_rate_permutation_p95": 0.1389,
+      "n_conflict_errors": 36
+    },
+    "groups": {
+      "variety": {
+        "per_group": {
+          "ADT45": {
+            "n": 940,
+            "acc": 0.9691
+          },
+          "AndraPonni": {
+            "n": 40,
+            "acc": 1.0
+          },
+          "AtchayaPonni": {
+            "n": 37,
+            "acc": 1.0
+          },
+          "IR20": {
+            "n": 4,
+            "acc": 1.0
+          },
+          "KarnatakaPonni": {
+            "n": 100,
+            "acc": 1.0
+          },
+          "Onthanel": {
+            "n": 27,
+            "acc": 1.0
+          },
+          "Ponni": {
+            "n": 65,
+            "acc": 0.9538
+          },
+          "RR": {
+            "n": 6,
+            "acc": 1.0
+          },
+          "Zonal": {
+            "n": 78,
+            "acc": 0.859
+          }
+        },
+        "nmi_label_group": 0.1967,
+        "nmi_pred_group": 0.202,
+        "mi_label_group": 0.3189,
+        "mi_pred_group": 0.3282
+      },
+      "age_bin": {
+        "per_group": {
+          "51-60": {
+            "n": 333,
+            "acc": 0.9459
+          },
+          "61-70": {
+            "n": 693,
+            "acc": 0.9654
+          },
+          ">=71": {
+            "n": 271,
+            "acc": 0.9963
+          }
+        },
+        "nmi_label_group": 0.1398,
+        "nmi_pred_group": 0.1394,
+        "mi_label_group": 0.2217,
+        "mi_pred_group": 0.2215
+      }
+    }
+  },
+  "age_young/test_ood": {
+    "meta": {
+      "n": 1660,
+      "lookup_distinct_classes": 1,
+      "n_aligned": 177,
+      "n_conflict": 1483,
+      "acc_aligned": 1.0,
+      "acc_conflict": 0.3513,
+      "f1_aligned": 1.0,
+      "f1_conflict": 0.3605,
+      "acc_diff_ci95": [
+        0.6257,
+        0.6703
+      ],
+      "f1_diff_ci95": [
+        0.6166,
+        0.6626
+      ],
+      "warning": "lookup is a constant class here: meta_aligned is not a real shortcut test",
+      "follow_rate": 0.1965,
+      "follow_rate_permutation_mean": 0.1965,
+      "follow_rate_permutation_p95": 0.1965,
+      "n_conflict_errors": 962
+    },
+    "groups": {
+      "variety": {
+        "per_group": {
+          "ADT45": {
+            "n": 859,
+            "acc": 0.5565
+          },
+          "AndraPonni": {
+            "n": 112,
+            "acc": 0.3304
+          },
+          "AtchayaPonni": {
+            "n": 115,
+            "acc": 0.1478
+          },
+          "IR20": {
+            "n": 32,
+            "acc": 0.0
+          },
+          "KarnatakaPonni": {
+            "n": 207,
+            "acc": 0.1884
+          },
+          "Onthanel": {
+            "n": 172,
+            "acc": 0.5291
+          },
+          "Ponni": {
+            "n": 131,
+            "acc": 0.2061
+          },
+          "Surya": {
+            "n": 32,
+            "acc": 0.2812
+          }
+        },
+        "nmi_label_group": 0.3614,
+        "nmi_pred_group": 0.2459,
+        "mi_label_group": 0.6451,
+        "mi_pred_group": 0.4409
+      },
+      "age_bin": {
+        "per_group": {
+          "<=50": {
+            "n": 1660,
+            "acc": 0.4205
+          }
+        },
+        "nmi_label_group": 0.0,
+        "nmi_pred_group": 0.0,
+        "mi_label_group": 0.0,
+        "mi_pred_group": 0.0
+      }
+    }
+  }
+}

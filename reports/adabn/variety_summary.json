@@ -1,0 +1,46 @@
+{
+  "split": "variety",
+  "checkpoint": "C:/Users/l910t/Downloads/baseline_variety/best.pt",
+  "seed": 42,
+  "max_samples": 400,
+  "results": {
+    "original": {
+      "test": {
+        "n": 400,
+        "f1_macro": 0.949,
+        "accuracy": 0.9575
+      },
+      "test_ood": {
+        "n": 400,
+        "f1_macro": 0.2926,
+        "accuracy": 0.39
+      },
+      "test_ood_half_B": {
+        "n": 200,
+        "f1_macro": 0.2751,
+        "accuracy": 0.395
+      }
+    },
+    "adabn_heldout": {
+      "test_ood_half_B": {
+        "n": 200,
+        "f1_macro": 0.2666,
+        "accuracy": 0.4
+      }
+    },
+    "adabn_transductive": {
+      "test_ood": {
+        "n": 400,
+        "f1_macro": 0.2938,
+        "accuracy": 0.415
+      }
+    },
+    "adabn_control_seen_domain": {
+      "test": {
+        "n": 400,
+        "f1_macro": 0.9556,
+        "accuracy": 0.965
+      }
+    }
+  }
+}
