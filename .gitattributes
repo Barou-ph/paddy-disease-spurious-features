@@ -1,0 +1,3 @@
+# Exclude generated Grad-CAM visualizations from source archive
+reports/gradcam/** export-ignore
+reports/eda/*.png export-ignore
