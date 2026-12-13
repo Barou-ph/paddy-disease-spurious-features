@@ -1,0 +1,112 @@
+{
+  "split": "variety",
+  "checkpoint": "C:/Users/l910t/Downloads/baseline_variety/best.pt",
+  "top_fraction": 0.1,
+  "annotated": 55,
+  "skipped": [
+    [
+      "a022",
+      "no json (not annotated)"
+    ],
+    [
+      "a024",
+      "no json (not annotated)"
+    ],
+    [
+      "a030",
+      "no json (not annotated)"
+    ],
+    [
+      "a037",
+      "no json (not annotated)"
+    ],
+    [
+      "a050",
+      "no json (not annotated)"
+    ]
+  ],
+  "groups": {
+    "all": {
+      "n": 55,
+      "lesion_frac_mean": 0.043,
+      "enrich_mass_mean_ci": [
+        2.343,
+        1.96,
+        2.741
+      ],
+      "enrich_top_mean_ci": [
+        3.283,
+        2.547,
+        4.039
+      ],
+      "point_hit_rate": 0.236
+    },
+    "correct": {
+      "n": 24,
+      "lesion_frac_mean": 0.043,
+      "enrich_mass_mean_ci": [
+        2.524,
+        1.811,
+        3.288
+      ],
+      "enrich_top_mean_ci": [
+        3.469,
+        2.311,
+        4.707
+      ],
+      "point_hit_rate": 0.375
+    },
+    "wrong": {
+      "n": 31,
+      "lesion_frac_mean": 0.044,
+      "enrich_mass_mean_ci": [
+        2.203,
+        1.773,
+        2.605
+      ],
+      "enrich_top_mean_ci": [
+        3.139,
+        2.23,
+        4.077
+      ],
+      "point_hit_rate": 0.129
+    }
+  },
+  "by_class": [
+    {
+      "label": "bacterial_leaf_blight",
+      "n": 12,
+      "enrich_top": 3.555,
+      "point_hit": 0.25,
+      "correct": 0.083
+    },
+    {
+      "label": "bacterial_leaf_streak",
+      "n": 11,
+      "enrich_top": 1.571,
+      "point_hit": 0.0,
+      "correct": 0.545
+    },
+    {
+      "label": "blast",
+      "n": 9,
+      "enrich_top": 2.916,
+      "point_hit": 0.111,
+      "correct": 0.556
+    },
+    {
+      "label": "brown_spot",
+      "n": 12,
+      "enrich_top": 3.752,
+      "point_hit": 0.417,
+      "correct": 0.5
+    },
+    {
+      "label": "hispa",
+      "n": 11,
+      "enrich_top": 4.488,
+      "point_hit": 0.364,
+      "correct": 0.545
+    }
+  ]
+}

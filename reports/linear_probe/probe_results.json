@@ -1,0 +1,239 @@
+{
+  "C": 0.1,
+  "folds": 5,
+  "subsets": [
+    "val",
+    "test",
+    "test_ood"
+  ],
+  "results": {
+    "random": {
+      "n_images": 3083,
+      "label": {
+        "finetuned": {
+          "n_classes": 10,
+          "probe_acc": 0.9361,
+          "probe_balanced_acc": 0.9231,
+          "label_only_acc": 1.0,
+          "label_only_balanced_acc": 1.0,
+          "majority_acc": 0.17
+        },
+        "imagenet": {
+          "n_classes": 10,
+          "probe_acc": 0.7107,
+          "probe_balanced_acc": 0.6548,
+          "label_only_acc": 1.0,
+          "label_only_balanced_acc": 1.0,
+          "majority_acc": 0.17
+        }
+      },
+      "variety": {
+        "finetuned": {
+          "n_classes": 10,
+          "probe_acc": 0.8943,
+          "probe_balanced_acc": 0.7125,
+          "label_only_acc": 0.6536,
+          "label_only_balanced_acc": 0.1242,
+          "majority_acc": 0.6584
+        },
+        "imagenet": {
+          "n_classes": 10,
+          "probe_acc": 0.8654,
+          "probe_balanced_acc": 0.6122,
+          "label_only_acc": 0.6536,
+          "label_only_balanced_acc": 0.1242,
+          "majority_acc": 0.6584
+        }
+      },
+      "age_bin": {
+        "finetuned": {
+          "n_classes": 4,
+          "probe_acc": 0.8359,
+          "probe_balanced_acc": 0.8158,
+          "label_only_acc": 0.471,
+          "label_only_balanced_acc": 0.3571,
+          "majority_acc": 0.4398
+        },
+        "imagenet": {
+          "n_classes": 4,
+          "probe_acc": 0.7548,
+          "probe_balanced_acc": 0.7223,
+          "label_only_acc": 0.471,
+          "label_only_balanced_acc": 0.3571,
+          "majority_acc": 0.4398
+        }
+      }
+    },
+    "variety": {
+      "n_images": 5415,
+      "label": {
+        "finetuned": {
+          "n_classes": 10,
+          "probe_acc": 0.9147,
+          "probe_balanced_acc": 0.9007,
+          "label_only_acc": 1.0,
+          "label_only_balanced_acc": 1.0,
+          "majority_acc": 0.2166
+        },
+        "imagenet": {
+          "n_classes": 10,
+          "probe_acc": 0.8244,
+          "probe_balanced_acc": 0.7897,
+          "label_only_acc": 1.0,
+          "label_only_balanced_acc": 1.0,
+          "majority_acc": 0.2166
+        }
+      },
+      "variety": {
+        "finetuned": {
+          "n_classes": 10,
+          "probe_acc": 0.9274,
+          "probe_balanced_acc": 0.8772,
+          "label_only_acc": 0.4761,
+          "label_only_balanced_acc": 0.2502,
+          "majority_acc": 0.3819
+        },
+        "imagenet": {
+          "n_classes": 10,
+          "probe_acc": 0.9147,
+          "probe_balanced_acc": 0.8641,
+          "label_only_acc": 0.4761,
+          "label_only_balanced_acc": 0.2502,
+          "majority_acc": 0.3819
+        }
+      },
+      "age_bin": {
+        "finetuned": {
+          "n_classes": 4,
+          "probe_acc": 0.8663,
+          "probe_balanced_acc": 0.8618,
+          "label_only_acc": 0.5208,
+          "label_only_balanced_acc": 0.4908,
+          "majority_acc": 0.3906
+        },
+        "imagenet": {
+          "n_classes": 4,
+          "probe_acc": 0.8227,
+          "probe_balanced_acc": 0.814,
+          "label_only_acc": 0.5208,
+          "label_only_balanced_acc": 0.4908,
+          "majority_acc": 0.3906
+        }
+      }
+    },
+    "age_old": {
+      "n_images": 4277,
+      "label": {
+        "finetuned": {
+          "n_classes": 10,
+          "probe_acc": 0.9483,
+          "probe_balanced_acc": 0.9412,
+          "label_only_acc": 1.0,
+          "label_only_balanced_acc": 1.0,
+          "majority_acc": 0.2018
+        },
+        "imagenet": {
+          "n_classes": 10,
+          "probe_acc": 0.8148,
+          "probe_balanced_acc": 0.7699,
+          "label_only_acc": 1.0,
+          "label_only_balanced_acc": 1.0,
+          "majority_acc": 0.2018
+        }
+      },
+      "variety": {
+        "finetuned": {
+          "n_classes": 10,
+          "probe_acc": 0.9231,
+          "probe_balanced_acc": 0.6912,
+          "label_only_acc": 0.6846,
+          "label_only_balanced_acc": 0.1763,
+          "majority_acc": 0.6233
+        },
+        "imagenet": {
+          "n_classes": 10,
+          "probe_acc": 0.9095,
+          "probe_balanced_acc": 0.6693,
+          "label_only_acc": 0.6846,
+          "label_only_balanced_acc": 0.1763,
+          "majority_acc": 0.6233
+        }
+      },
+      "age_bin": {
+        "finetuned": {
+          "n_classes": 4,
+          "probe_acc": 0.8681,
+          "probe_balanced_acc": 0.8361,
+          "label_only_acc": 0.5361,
+          "label_only_balanced_acc": 0.418,
+          "majority_acc": 0.3993
+        },
+        "imagenet": {
+          "n_classes": 4,
+          "probe_acc": 0.8202,
+          "probe_balanced_acc": 0.7825,
+          "label_only_acc": 0.5361,
+          "label_only_balanced_acc": 0.418,
+          "majority_acc": 0.3993
+        }
+      }
+    },
+    "age_young": {
+      "n_images": 4244,
+      "label": {
+        "finetuned": {
+          "n_classes": 10,
+          "probe_acc": 0.927,
+          "probe_balanced_acc": 0.9218,
+          "label_only_acc": 1.0,
+          "label_only_balanced_acc": 1.0,
+          "majority_acc": 0.1991
+        },
+        "imagenet": {
+          "n_classes": 10,
+          "probe_acc": 0.7912,
+          "probe_balanced_acc": 0.7544,
+          "label_only_acc": 1.0,
+          "label_only_balanced_acc": 1.0,
+          "majority_acc": 0.1991
+        }
+      },
+      "variety": {
+        "finetuned": {
+          "n_classes": 10,
+          "probe_acc": 0.9218,
+          "probe_balanced_acc": 0.7657,
+          "label_only_acc": 0.6308,
+          "label_only_balanced_acc": 0.1263,
+          "majority_acc": 0.6303
+        },
+        "imagenet": {
+          "n_classes": 10,
+          "probe_acc": 0.8989,
+          "probe_balanced_acc": 0.7457,
+          "label_only_acc": 0.6308,
+          "label_only_balanced_acc": 0.1263,
+          "majority_acc": 0.6303
+        }
+      },
+      "age_bin": {
+        "finetuned": {
+          "n_classes": 4,
+          "probe_acc": 0.8311,
+          "probe_balanced_acc": 0.8066,
+          "label_only_acc": 0.4307,
+          "label_only_balanced_acc": 0.3582,
+          "majority_acc": 0.3911
+        },
+        "imagenet": {
+          "n_classes": 4,
+          "probe_acc": 0.7764,
+          "probe_balanced_acc": 0.7573,
+          "label_only_acc": 0.4307,
+          "label_only_balanced_acc": 0.3582,
+          "majority_acc": 0.3911
+        }
+      }
+    }
+  }
+}

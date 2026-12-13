@@ -1,0 +1,38 @@
+# Baseline variant: identical to baseline.yaml except the input keeps the photo aspect ratio.
+
+seed: 42
+deterministic: true
+device: auto
+
+data:
+  image_root: data/raw
+  # Photos are 480x640 (WxH). Keep the 3:4 ratio instead of squashing to 224x224;
+  # 256x192 has the same pixel count (49k) as 224x224.
+  image_height: 256
+  image_width: 192
+  batch_size: 16
+  num_workers: 0
+  split_dir: data/splits
+  split: random
+  horizontal_flip: true
+  rotation_degrees: 10
+
+model:
+  name: efficientnet_b0
+  pretrained: true
+  num_classes: 10
+
+training:
+  epochs: 30
+  optimizer: adamw
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  loss: cross_entropy
+  scheduler: cosine
+  early_stopping_patience: 7
+
+evaluation:
+  primary_metric: f1_macro
+
+output:
+  checkpoint_dir: experiments/runs/keepaspect
